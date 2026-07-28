@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Parere Pre-Manifestazione · Vigilanza Pubblico Spettacolo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1220; --card:#111c33; --card2:#16233f;
+  --line:#21314f; --line2:#2b3e63;
+  --accent:#2f81f7; --accent-soft:#1d4e96;
+  --txt:#e8eefb; --muted:#94a7c8; --faint:#5f7298;
+  --ok:#27c08a; --ok-bg:#0e2a22; --ok-line:#1c5942;
+  --warn:#ffb02e; --warn-bg:#2c2410; --warn-line:#6b541a;
+  --bad:#ff5d5d; --bad-bg:#2c1113; --bad-line:#6b2326;
+  --radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'DM Sans',system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, #15233f 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, #122c52 0%, transparent 55%),
+    var(--bg);
+  color:var(--txt); line-height:1.5; padding:22px 16px 64px; min-height:100vh;
+}
+.wrap{max-width:820px;margin:0 auto}
+header{margin-bottom:22px}
+.eyebrow-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.credit-top{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;color:var(--faint);white-space:nowrap}
+@media(max-width:600px){.credit-top{font-size:10px}}
+h1{font-size:clamp(24px,5.5vw,36px);font-weight:700;letter-spacing:-.02em;line-height:1.08}
+.sub{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:66ch}
+.ref{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.7}
+
+/* Panels */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin-top:16px}
+.panel h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:10px;margin-bottom:4px;letter-spacing:-.01em}
+.step{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;color:var(--accent);border:1px solid var(--accent-soft);border-radius:8px;padding:3px 8px;background:rgba(47,129,247,.08);flex:none}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.two,.three{grid-template-columns:1fr}}
+@media(max-width:600px){
+  .pills{flex-direction:column;gap:6px}
+  .pill{width:100%;text-align:left;border-radius:10px;padding:12px 42px 12px 14px;position:relative;font-weight:500;line-height:1.35}
+  .pill::after{content:'';position:absolute;right:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;border-radius:5px;border:1.5px solid var(--line2);box-sizing:border-box}
+  .pill.on::after{background:var(--accent);border-color:var(--accent)}
+  .pill.on::before{content:'✓';position:absolute;right:16.5px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:700;color:#08111f;z-index:1}
+  .chk{gap:9px}
+  .tri{width:100%;flex:1 1 100%}
+  .tri button{flex:1}
+  .res-grid{grid-template-columns:repeat(2,1fr)}
+}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+input[type=number],input[type=text],input[type=date],input[type=time],select{
+  width:100%;background:var(--card2);border:1px solid var(--line2);border-radius:10px;
+  color:var(--txt);font-family:'DM Sans',sans-serif;font-size:15px;padding:11px 12px;outline:none;
+  appearance:none;-webkit-appearance:none;
+}
+input:focus,select:focus{border-color:var(--accent)}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2394a7c8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.subscore{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--faint);margin-top:6px;min-height:15px}
+
+/* Toggle pills */
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{border:1px solid var(--line2);background:var(--card2);color:var(--muted);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s}
+.pill.on{background:rgba(47,129,247,.14);border-color:var(--accent);color:var(--txt)}
+
+/* Barra persistente del verdetto */
+.sticky{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(11,18,32,.93);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);padding:9px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sticky .sk-left{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0;flex:1}
+.sticky .sk-dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--warn)}
+.sticky.ok .sk-dot{background:var(--ok)}.sticky.bad .sk-dot{background:var(--bad)}
+.sticky .sk-txt{font-size:13px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sticky.ok .sk-txt{color:var(--ok)}.sticky.warn .sk-txt{color:var(--warn)}.sticky.bad .sk-txt{color:var(--bad)}
+.sticky .sk-cnt{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--muted);flex:none}
+.sk-nav{display:flex;gap:5px;flex:none}
+.sk-nav button{width:26px;height:26px;border-radius:7px;border:1px solid var(--line2);background:var(--card2);
+  color:var(--muted);font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;cursor:pointer;padding:0}
+.sk-nav button:hover{border-color:var(--accent);color:var(--txt)}
+@media(max-width:600px){.sticky{padding:8px 12px;gap:8px}.sticky .sk-txt{font-size:12px}.sk-nav button{width:24px;height:24px;font-size:10px}}
+
+/* Sezioni richiudibili */
+.panel h2.collapsible{cursor:pointer;user-select:none}
+.panel h2 .chev{margin-left:auto;color:var(--faint);font-size:12px;transition:transform .18s;flex:none}
+.panel.closed h2 .chev{transform:rotate(-90deg)}
+.panel.closed .panel-body{display:none}
+.panel.closed h2{margin-bottom:0}
+
+/* Ribaltamento costi Polizia Locale */
+.pl-box{border-radius:12px;padding:15px 16px;margin-top:16px;border:1px solid var(--line2);background:var(--card2)}
+.pl-box.escluso{border-color:var(--ok-line);background:var(--ok-bg)}
+.pl-box.dovuto{border-color:var(--warn-line);background:var(--warn-bg)}
+.pl-box.conflitto{border-color:var(--bad-line);background:var(--bad-bg)}
+.pl-esito{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.pl-tit{font-weight:700;font-size:16px;margin-top:5px;letter-spacing:-.01em}
+.pl-box.escluso .pl-tit{color:var(--ok)}
+.pl-box.dovuto .pl-tit{color:var(--warn)}
+.pl-box.conflitto .pl-tit{color:var(--bad)}
+.pl-body{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.pl-list{margin-top:12px}
+.pl-list .pli{display:flex;gap:9px;font-size:12.8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.06);align-items:flex-start;color:var(--muted)}
+.pl-list .pli .pic{flex:none;font-family:'IBM Plex Mono',monospace;color:var(--accent);font-weight:700}
+.pl-list .pli.bad .pic{color:var(--bad)}
+.pl-sub{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:16px 0 8px}
+
+/* Lettura assistita PDF */
+.drop{border:2px dashed var(--line2);border-radius:14px;padding:24px 16px;text-align:center;cursor:pointer;transition:all .15s}
+.drop:hover,.drop.over{border-color:var(--accent);background:rgba(47,129,247,.07)}
+.drop .di{font-size:24px}
+.drop .dt{font-weight:700;font-size:14.5px;margin-top:6px}
+.drop .ds{font-size:12.5px;color:var(--muted);margin-top:4px}
+.filelist{margin-top:10px}
+.fileitem{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);padding:4px 0}
+.fileitem b{color:var(--ok);font-weight:600}
+.spin{font-size:13px;color:var(--muted);margin-top:12px}
+.findings{margin-top:6px}
+.finding{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.3px;align-items:flex-start}
+.finding .fic{flex:none;font-weight:700;font-family:'IBM Plex Mono',monospace}
+.finding.crit .fic{color:var(--bad)}.finding.warn .fic{color:var(--warn)}
+.finding.ok .fic{color:var(--ok)}.finding.info .fic{color:var(--accent)}
+.finding .fq{display:block;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--faint);margin-top:4px;line-height:1.5}
+.applybar{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rg-flag{margin-top:12px;font-size:13px;font-weight:600;padding:9px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(0,0,0,.2)}
+.rg-flag.due{border-color:var(--warn-line);color:var(--warn)}
+.rg-flag.nondue{border-color:var(--ok-line);color:var(--ok)}
+.rg-flag span{display:block;font-weight:400;color:var(--muted);font-size:12.3px;margin-top:3px}
+
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:150px;border:1px solid var(--line2);background:var(--card2);color:var(--muted);
+  border-radius:10px;padding:11px 12px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.seg button.sel{color:var(--txt)}
+.seg button[data-v="tbd"].sel{border-color:var(--line2);background:rgba(255,255,255,.07)}
+.seg button[data-v="no"].sel{border-color:var(--ok-line);background:var(--ok-bg);color:var(--ok)}
+.seg button[data-v="si"].sel{border-color:var(--warn-line);background:var(--warn-bg);color:var(--warn)}
+.a80-hint{font-size:12.2px;color:var(--muted);margin-top:9px;line-height:1.55}
+.a80-hint b{color:var(--txt)}
+.rg-flag.tbd{border-color:var(--line2);color:var(--muted)}
+
+/* Info box artt. 142-143 */
+.info-toggle{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;user-select:none;text-decoration:none}
+.info-toggle:hover{text-decoration:underline}
+.infobox{display:none;margin-top:10px;border:1px solid var(--accent-soft);background:rgba(47,129,247,.06);border-radius:12px;padding:14px 16px}
+.infobox.open{display:block}
+.infobox p{font-size:12.8px;color:var(--muted);line-height:1.6}
+.infobox p+p{margin-top:8px}
+.infobox b{color:var(--txt)}
+
+/* Regime banner */
+.regime{border-radius:12px;padding:14px 16px;margin-top:14px;border:1px solid var(--line2);background:var(--card2)}
+.regime .rg-title{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.regime .rg-body{font-size:13px;color:var(--muted);margin-top:6px;line-height:1.55}
+.regime .rg-ref{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint);margin-top:8px}
+.regime.blue{border-color:var(--accent-soft);background:rgba(47,129,247,.07)}
+.regime.amber{border-color:var(--warn-line);background:var(--warn-bg)}
+.regime .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.regime.amber .dot{background:var(--warn)}
+/* blocco regime alternativo (doppia opzione) */
+.rg-alt{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2)}
+.rg-alt.show{display:block}
+.rg-alt-badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-soft);background:rgba(47,129,247,.1);border-radius:6px;padding:2px 8px}
+.rg-alt-title{font-weight:700;font-size:14px;margin-top:8px;color:var(--txt)}
+.rg-alt-body{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55}
+
+/* Checklist */
+.chk{border-top:1px solid var(--line);padding:12px 2px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.chk:first-of-type{border-top:none}
+.chk .c-txt{flex:1;min-width:220px}
+.chk .c-name{font-size:14px;font-weight:600}
+.chk .c-ref{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--faint);margin-top:2px}
+.chk .c-tag{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-left:6px;vertical-align:2px}
+.tag-ess{color:var(--bad);border:1px solid var(--bad-line);background:var(--bad-bg)}
+.tag-pre{color:var(--warn);border:1px solid var(--warn-line);background:var(--warn-bg)}
+.tag-fase{color:var(--faint);border:1px solid transparent;background:none;padding-left:0}
+.chk.is-ess{border-left:2px solid var(--bad-line);padding-left:11px;margin-left:-13px}
+.chk.is-ess .c-name{color:var(--txt)}
+.chk:not(.is-ess) .c-name{color:var(--muted);font-weight:500}
+.tri{display:flex;gap:6px;flex:none}
+.tri button{border:1px solid var(--line2);background:var(--card2);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif}
+.tri button.sel-ok{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.tri button.sel-no{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.tri button.sel-na{background:var(--card2);border-color:var(--line2);color:var(--txt)}
+
+/* Verdict */
+.verdict{border-radius:var(--radius);padding:22px 20px;margin-top:20px;border:1px solid;transition:all .2s}
+.verdict.is-ok{background:var(--ok-bg);border-color:var(--ok-line)}
+.verdict.is-warn{background:var(--warn-bg);border-color:var(--warn-line)}
+.verdict.is-bad{background:var(--bad-bg);border-color:var(--bad-line)}
+.v-label{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.v-answer{font-size:clamp(24px,5vw,34px);font-weight:700;margin-top:6px;letter-spacing:-.02em}
+.is-ok .v-answer{color:var(--ok)}.is-warn .v-answer{color:var(--warn)}.is-bad .v-answer{color:var(--bad)}
+.v-sub{font-size:13.5px;color:var(--muted);margin-top:6px;max-width:64ch}
+.v-list{margin-top:14px}
+.v-list .vi{display:flex;gap:9px;font-size:13.5px;padding:6px 0;border-top:1px solid rgba(255,255,255,.06);align-items:flex-start}
+.v-list .vi .ic{flex:none;font-weight:700}
+.vi.bad .ic{color:var(--bad)} .vi.warn .ic{color:var(--warn)} .vi.ok .ic{color:var(--ok)} .vi.info .ic{color:var(--accent)}
+
+/* Maurer score card */
+.score-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:14px}
+.score-chip{background:rgba(0,0,0,.25);border:1px solid var(--line2);border-radius:14px;padding:12px 20px;text-align:center;min-width:130px}
+.score-chip .n{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600}
+.score-chip .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+.res-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:640px){.res-grid{grid-template-columns:repeat(2,1fr)}}
+.res{background:rgba(0,0,0,.22);border:1px solid var(--line2);border-radius:12px;padding:12px 10px;text-align:center}
+.res .ico{font-size:19px}
+.res .rn{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;margin-top:2px}
+.res .rl{font-size:11px;color:var(--muted);margin-top:2px;line-height:1.3}
+.res.need{border-color:var(--warn-line)}
+.badge{display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;border-radius:8px;padding:4px 10px;border:1px solid var(--line2);color:var(--muted);margin-right:6px;margin-top:10px}
+
+/* Actions */
+.actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{border-radius:12px;padding:13px 22px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;border:1px solid var(--line2);background:var(--card2);color:var(--txt)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#08111f}
+.credit{font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--faint);margin-top:26px;letter-spacing:.06em}
+.disclaimer{font-size:11.5px;color:var(--faint);margin-top:8px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+
+/* Print */
+@media print{
+  @page{margin:12mm}
+  body{background:#fff!important;color:#111!important;padding:0!important}
+  .wrap{max-width:none}
+  /* elementi interattivi da escludere */
+  .sticky,.drop,.applybar,.filelist,.spin,.actions,.info-toggle,#pdfInput,.chev,.tri button:not([class]){display:none!important}
+  /* le sezioni chiuse devono comunque stampare */
+  .panel.closed .panel-body{display:block!important}
+  .panel,.verdict,.regime,.pl-box,.infobox,.score-chip,.res,.rg-alt,.rg-flag{
+    background:#fff!important;border:1px solid #bbb!important;color:#111!important;break-inside:avoid}
+  .panel{margin-top:8px;padding:10px 12px}
+  h1{font-size:20pt}.eyebrow{color:#444!important}
+  .sub,.hint,.v-sub,.rg-body,.rg-alt-body,.pl-body,.c-ref,.subscore,.res .rl,.score-chip .k,.field label,.pl-list .pli,.finding{color:#333!important}
+  .ref,.rg-ref,.disclaimer,.badge,.fq,.credit,.credit-top{color:#666!important;border-color:#ccc!important}
+  input,select{background:#fff!important;color:#111!important;border-color:#999!important}
+  .pill{border-color:#bbb!important;color:#777!important;background:#fff!important}
+  .pill.on{border-color:#111!important;color:#111!important;font-weight:700}
+  .pill.on::before{content:'x  '}
+  .tri button.sel-ok,.tri button.sel-no,.tri button.sel-na{background:#fff!important;color:#111!important;border-color:#111!important;font-weight:700}
+  .c-tag{border-color:#999!important;color:#333!important;background:#fff!important}
+  /* semaforo e stati: solo testo, niente fondi colorati */
+  .v-answer{-webkit-print-color-adjust:exact;font-size:16pt}
+  .is-ok .v-answer,.pl-box.escluso .pl-tit{color:#0a7a52!important}
+  .is-warn .v-answer,.pl-box.dovuto .pl-tit{color:#8a5d00!important}
+  .is-bad .v-answer,.pl-box.conflitto .pl-tit{color:#a81f1f!important}
+  .rg-flag.due{color:#8a5d00!important}.rg-flag.nondue{color:#0a7a52!important}
+  .finding.crit .fic{color:#a81f1f!important}.finding.warn .fic{color:#8a5d00!important}
+  .finding.ok .fic{color:#0a7a52!important}.finding.info .fic{color:#1a3a6b!important}
+  .vi.bad .ic{color:#a81f1f!important}.vi.warn .ic{color:#8a5d00!important}
+  .vi.ok .ic{color:#0a7a52!important}.vi.info .ic{color:#1a3a6b!important}
+  .pl-list .pli .pic{color:#1a3a6b!important}.pl-list .pli.bad .pic{color:#a81f1f!important}
+  .rg-alt-badge{color:#1a3a6b!important;border-color:#999!important;background:#fff!important}
+  .verdict{border-width:2px!important;margin-top:10px}
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+<div class="sticky warn" id="sticky">
+  <div class="sk-left" id="skJump">
+    <span class="sk-dot"></span>
+    <span class="sk-txt" id="skTxt">In compilazione</span>
+    <span class="sk-cnt" id="skCnt"></span>
+  </div>
+  <div class="sk-nav" id="skNav"></div>
+</div>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow-row">
+    <div class="eyebrow">Polizia Amministrativa · Vigilanza Pubblico Spettacolo</div>
+    <div class="credit-top">© Ideato dall'A.C. Ferrara</div>
+  </div>
+  <h1>Valutazione pre-manifestazione</h1>
+  <p class="sub">Supporto decisionale per le riunioni preliminari su manifestazioni e spettacoli su suolo pubblico: individua il regime autorizzativo corretto, verifica la documentazione di safety e calcola il dispositivo sanitario minimo con l'algoritmo di Maurer.</p>
+  <p class="ref">TULPS artt. 68 · 69 · 80 — Reg. es. artt. 141 · 142 · 143 — Art. 38-bis D.L. 76/2020 conv. L. 120/2020 (a regime dal 1/1/2025 ex art. 7 D.L. 201/2024) — Circ. Min. Interno 15015/2024 — Circ. Gabrielli 7/6/2017 · Piantedosi 18/7/2018 — D.M. 19/8/1996 — Accordo CSR 5/8/2014 n. 91 (algoritmo di Maurer)</p>
+</header>
+
+<!-- ══════════ 1 · LETTURA PDF ══════════ -->
+<div class="panel">
+  <h2><span class="step">1</span> Lettura assistita dei documenti</h2>
+  <p class="hint">Carica la domanda e le relazioni tecniche in PDF: lo strumento ne estrae i dati, precompila le sezioni successive e soprattutto confronta i documenti fra loro segnalando le incoerenze. Ogni rilievo indica la regola applicata e il passaggio trovato, così resta verificabile a mano.</p>
+  <div class="drop" id="dropZone">
+    <div class="di">📄</div>
+    <div class="dt">Trascina qui i PDF, oppure clicca per selezionarli</div>
+    <div class="ds">Domanda/MDA, relazione tecnica generale, relazione safety &amp; security — anche insieme</div>
+  </div>
+  <input type="file" id="pdfInput" accept="application/pdf" multiple style="display:none">
+  <div class="filelist" id="fileList"></div>
+  <div class="spin" id="pdfSpin" style="display:none">Lettura in corso…</div>
+  <div class="findings" id="findings"></div>
+  <div class="applybar" id="applyBar" style="display:none">
+    <button class="btn primary" id="btnApply">Precompila le sezioni con questi dati</button>
+    <button class="btn" id="btnClear">Azzera lettura</button>
+  </div>
+</div>
+
+<!-- ══════════ 2 · DATI EVENTO ══════════ -->
+<div class="panel">
+  <h2><span class="step">2</span> Dati della manifestazione</h2>
+  <div class="two">
+    <div class="field"><label for="evNome">Denominazione evento</label><input type="text" id="evNome" placeholder="es. Festa patronale · Concerto in piazza"></div>
+    <div class="field"><label for="evLuogo">Luogo di svolgimento</label><input type="text" id="evLuogo" placeholder="es. Piazza — Comune"></div>
+    <div class="field"><label for="evData">Data</label><input type="date" id="evData"></div>
+    <div class="field"><label for="evOrg">Organizzatore</label><input type="text" id="evOrg" placeholder="es. Associazione / Comune / Privato"></div>
+  </div>
+</div>
+
+<!-- ══════════ 2 · CARATTERISTICHE E REGIME ══════════ -->
+<div class="panel">
+  <h2><span class="step">3</span> Caratteristiche → regime autorizzativo</h2>
+  <p class="hint">In base a tipologia, numeri, orari e vincoli lo strumento individua automaticamente il titolo richiesto e l'organo di vigilanza competente.</p>
+  <div class="two">
+    <div class="field">
+      <label for="tipologia">Tipologia dell'evento</label>
+      <select id="tipologia">
+        <option value="teatro">Spettacolo teatrale</option>
+        <option value="musica" selected>Concerto / spettacolo musicale</option>
+        <option value="danza">Spettacolo di danza (pubblico passivo)</option>
+        <option value="musical">Musical</option>
+        <option value="cinema">Proiezione cinematografica / rassegna / festival</option>
+        <option value="ballo">Trattenimento danzante / discoteca (pubblico attivo)</option>
+        <option value="sagra">Sagra / festa di piazza con intrattenimento</option>
+        <option value="sport">Manifestazione sportiva</option>
+        <option value="corteo">Corteo / comizio / manifestazione politica</option>
+        <option value="fuochi">Spettacolo pirotecnico</option>
+        <option value="fiera">Fiera / mercatino / esposizione</option>
+        <option value="altro">Altro pubblico spettacolo / trattenimento</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="affluenza">Spettatori / partecipanti previsti</label>
+      <input type="number" id="affluenza" min="0" step="50" inputmode="numeric" placeholder="es. 800">
+    </div>
+    <div class="field"><label for="oraInizio">Ora di inizio</label><input type="time" id="oraInizio" value="18:00"></div>
+    <div class="field"><label for="oraFine">Ora di fine</label><input type="time" id="oraFine" value="23:30"></div>
+  </div>
+  <div style="margin-top:14px" class="field"><label>Condizioni del luogo e dell'allestimento</label>
+    <div class="pills">
+      <div class="pill" id="pGiornoDopo">Termina il giorno successivo</div>
+      <div class="pill" id="pVincoli">Area con vincoli ambientali / paesaggistici / culturali</div>
+      <div class="pill" id="pStrutture">Palco o strutture temporanee di scena</div>
+      <div class="pill" id="p142">Casi artt. 142-143 Reg. TULPS (cinema/teatri &gt;1.300, luna park, attrazioni meccaniche…)</div>
+      <div class="pill" id="pSomm">Somministrazione alimenti e bevande</div>
+  </div>
+  <div class="field a80-field" style="margin-top:16px">
+    <label>Strutture destinate allo stazionamento del pubblico — art. 80 TULPS</label>
+    <div class="seg" id="segA80">
+      <button data-v="tbd" class="sel">Da determinare</button>
+      <button data-v="no">Assenti — spazio all'aperto</button>
+      <button data-v="si">Presenti — sedute, tribune, area per il pubblico</button>
+    </div>
+    <p class="a80-hint">Rilevano solo le strutture <b>specificatamente destinate allo stazionamento del pubblico</b>: sedie, tribune, pedane o gradinate per gli spettatori, area recintata destinata al pubblico. <b>Non</b> rilevano il palco di scena, le transenne che regolano il traffico veicolare, il gazebo di backstage o la delimitazione delle sole aree tecniche. È la scelta che determina il regime: da essa dipende se occorra l'agibilità e la Commissione di Vigilanza.</p>
+    <a class="info-toggle" id="tgl142">ⓘ Cosa sono i casi degli artt. 142 e 143?</a>
+    <div class="infobox" id="box142">
+      <p><b>Art. 142 — Commissione Provinciale di Vigilanza.</b> Ha funzione <i>suppletiva</i> (subentra quando la commissione comunale non è istituita o non opera in forma associata) e <i>riservata</i>: la verifica provinciale è sempre prescritta per cinema, teatri e spettacoli viaggianti con capienza <b>&gt; 1.300 spettatori</b>, per gli altri locali o impianti <b>&gt; 5.000</b>, per parchi di divertimento e attrezzature meccaniche/elettromeccaniche con sollecitazioni fisiche oltre i livelli ministeriali, e — secondo l'indirizzo della Prefettura di Napoli — per le manifestazioni temporanee con affluenza <b>&gt; 5.000 persone</b>. Presieduta dal Prefetto o dal viceprefetto vicario, con Questore, Sindaco, medico ASL, genio civile, comandante provinciale VV.F. ed esperto in elettrotecnica.</p>
+      <p><b>Art. 143 — Approvazione prefettizia dei progetti.</b> La costruzione o la <i>sostanziale rinnovazione</i> di un teatro o locale di pubblico spettacolo richiede l'approvazione del Prefetto, sentita la commissione di vigilanza.</p>
+      <p><b>Effetto sul 38-bis:</b> la SCIA opera solo «fuori dei casi di cui agli articoli 142 e 143». Se il luogo o l'allestimento vi ricadono, la semplificazione è esclusa in radice, anche con tipologia, numeri e orario conformi: si segue il percorso ordinario con la Commissione Provinciale.</p>
+    </div>
+  </div>
+  <div class="regime blue" id="regimeBox">
+    <div class="rg-title"><span class="dot"></span><span id="rgTitle">—</span></div>
+    <div class="rg-body" id="rgBody"></div>
+    <div class="rg-ref" id="rgRef"></div>
+    <div class="rg-flag" id="rgArt80"></div>
+    <div class="rg-alt" id="rgAlt">
+      <div class="rg-alt-head"><span class="rg-alt-badge">Regime alternativo ammesso</span></div>
+      <div class="rg-alt-title" id="rgAltTitle"></div>
+      <div class="rg-alt-body" id="rgAltBody"></div>
+      <div class="rg-ref" id="rgAltRef"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ 3 · CHECKLIST ══════════ -->
+<div class="panel">
+  <h2><span class="step">4</span> Checklist documentale e safety</h2>
+  <p class="hint">Sono marcate solo le voci <b style="color:var(--bad)">essenziali</b>: se mancano quando dovrebbero già esserci, il parere non è sostenibile. Tutte le altre, non marcate, sono prescrivibili e diventano condizioni del parere favorevole. L'etichetta grigia indica <b>quando</b> il documento deve esistere: <b style="color:var(--accent)">in relazione</b> deve già risultare dagli atti depositati e la sua assenza è una carenza attuale; <b style="color:#c084fc">post-allestimento</b> può materialmente formarsi solo dopo il montaggio, quindi si prescrive e si verifica prima dell'esercizio; <b>altro procedimento</b> proviene da un titolo o da un soggetto distinto. Segna N.A. dove la voce non si applica.</p>
+  <div id="checklist"></div>
+</div>
+
+<!-- ══════════ 4 · MAURER ══════════ -->
+<div class="panel">
+  <h2><span class="step">5</span> Dispositivo sanitario — Algoritmo di Maurer</h2>
+  <p class="hint">Accordo Stato-Regioni 5/8/2014, Rep. Atti n. 91, Allegato 2 — formula R = (1+2) × 3 + (4+5). Un punto ogni scaglione di visitatori; al chiuso il punteggio raddoppia.</p>
+  <div class="two">
+    <div class="field">
+      <label for="capienza">Capienza massima consentita</label>
+      <input type="number" id="capienza" min="0" step="50" inputmode="numeric" placeholder="es. 2000">
+      <div class="subscore" id="ssCap"></div>
+    </div>
+    <div class="field">
+      <label for="mPrevisti">Visitatori effettivamente previsti</label>
+      <input type="number" id="mPrevisti" min="0" step="50" inputmode="numeric" placeholder="riporta l'affluenza">
+      <div class="subscore" id="ssPrev"></div>
+    </div>
+    <div class="field">
+      <label for="mLuogo">Luogo</label>
+      <select id="mLuogo">
+        <option value="aperto" selected>All'aperto</option>
+        <option value="chiuso">Al chiuso (punteggio ×2)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="mTipo">Tipo di manifestazione (fattore)</label>
+      <select id="mTipo">
+        <option value="1.0">Concerto rock — 1,0</option>
+        <option value="0.9">Airshow — 0,9</option>
+        <option value="0.8">Dimostrazione o corteo — 0,8</option>
+        <option value="0.8">Gara automobilistica / motociclistica — 0,8</option>
+        <option value="0.7">Carnevale — 0,7</option>
+        <option value="0.5" selected>Manifestazione musicale — 0,5</option>
+        <option value="0.5">Comizio — 0,5</option>
+        <option value="0.4">Festa di quartiere o di strada — 0,4</option>
+        <option value="0.4">Festa folkloristica — 0,4</option>
+        <option value="0.4">Fuochi d'artificio — 0,4</option>
+        <option value="0.35">Mista (sport + musica + show) — 0,35</option>
+        <option value="0.3">Manifestazione generica — 0,3</option>
+        <option value="0.3">Esposizione — 0,3</option>
+        <option value="0.3">Bazar — 0,3</option>
+        <option value="0.3">Mercatino delle pulci o di Natale — 0,3</option>
+        <option value="0.3">Fiera — 0,3</option>
+        <option value="0.3">Spettacolo di danza — 0,3</option>
+        <option value="0.3">Gara ciclistica — 0,3</option>
+        <option value="0.3">Gara di fondo — 0,3</option>
+        <option value="0.3">Manifestazione sportiva generica — 0,3</option>
+        <option value="0.2">Concerto — 0,2</option>
+        <option value="0.2">Opera — 0,2</option>
+        <option value="0.2">Rappresentazione teatrale — 0,2</option>
+        <option value="0.2">Show / parata — 0,2</option>
+        <option value="0.1">Equitazione — 0,1</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="mVip">Personalità / autorità presenti</label>
+      <input type="number" id="mVip" min="0" step="1" inputmode="numeric" placeholder="0">
+      <div class="subscore" id="ssVip"></div>
+    </div>
+    <div class="field">
+      <label>Rischio ordine pubblico (info FF.OO.)</label>
+      <div class="pills"><div class="pill" id="pOp">Segnalato rischio violenza / disordini (+10)</div></div>
+    </div>
+  </div>
+
+  <div class="score-row">
+    <div class="score-chip"><div class="n" id="scoreVal">0,0</div><div class="k">Rischio totale</div></div>
+    <div style="flex:1;min-width:200px">
+      <div class="field"><label for="ambPreviste">Ambulanze da soccorso previste nel piano dell'organizzatore</label>
+      <input type="number" id="ambPreviste" min="0" step="1" inputmode="numeric" placeholder="0"></div>
+    </div>
+  </div>
+  <div class="res-grid">
+    <div class="res" id="r-soc"><span class="ico">🚑</span><div class="rn">0</div><div class="rl">Ambulanze da soccorso</div></div>
+    <div class="res" id="r-tra"><span class="ico">🚐</span><div class="rn">0</div><div class="rl">Ambulanze da trasporto</div></div>
+    <div class="res" id="r-soccp"><span class="ico">🧍</span><div class="rn">0</div><div class="rl">Soccorritori a piedi</div></div>
+    <div class="res" id="r-med"><span class="ico">⚕️</span><div class="rn">0</div><div class="rl">Medici / unità medicalizzate</div></div>
+  </div>
+  <span class="badge" id="maurerNote">Piano di soccorso da comunicare al SET 118</span>
+</div>
+
+<!-- ══════════ 6 · ACUSTICA ══════════ -->
+<div class="panel">
+  <h2><span class="step">6</span> Impatto acustico e deroga</h2>
+  <p class="hint">Art. 13 delle norme di attuazione del Piano di Zonizzazione Acustica del Comune di Napoli (Delib. C.C. n. 204 del 21/12/2001). La soglia si conta in <b>giorni complessivi, anche non consecutivi, nell'arco di un bimestre</b>: vanno quindi sommati gli eventi già svolti nello stesso luogo o dallo stesso richiedente.</p>
+  <div class="two">
+    <div class="field">
+      <label for="acGiorni">Giorni di questa manifestazione</label>
+      <input type="number" id="acGiorni" min="0" step="1" inputmode="numeric" value="1">
+    </div>
+    <div class="field">
+      <label for="acPregressi">Giorni già svolti nel bimestre (stesso luogo o richiedente)</label>
+      <input type="number" id="acPregressi" min="0" step="1" inputmode="numeric" value="0">
+    </div>
+  </div>
+  <div class="pl-box" id="acBox">
+    <div class="pl-esito">Esito</div>
+    <div class="pl-tit" id="acTit">—</div>
+    <div class="pl-body" id="acBody"></div>
+    <div class="pl-list" id="acList"></div>
+  </div>
+</div>
+
+<!-- ══════════ 7 · POLIZIA LOCALE ══════════ -->
+<div class="panel">
+  <h2><span class="step">7</span> Ribaltamento costi Polizia Locale</h2>
+  <p class="hint">Regolamento comunale ex art. 22, c. 3-bis, D.L. 50/2017 conv. L. 96/2017. Stabilisce se i costi del servizio di sicurezza e polizia stradale vanno posti a carico dell'organizzatore o se l'evento rientra nelle esclusioni dell'art. 3.</p>
+  <div class="two">
+    <div class="field">
+      <label for="plTitolarita">Titolarità dell'evento</label>
+      <select id="plTitolarita">
+        <option value="privato" selected>Privato, associazione, fondazione o ente no profit</option>
+        <option value="coorg">Co-organizzato dal Comune o dalla Municipalità</option>
+        <option value="pubblico">Comune, Stato o altro ente pubblico (anche tramite affidatario)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="plTipo">Classificazione impatto sul traffico (art. 2-bis)</label>
+      <select id="plTipo">
+        <option value="0">Tipo 0 — impatto zero, interamente in area pedonale</option>
+        <option value="1">Tipo 1 — piccolo evento locale, impatto minimo</option>
+        <option value="2" selected>Tipo 2 — medio evento, nessuna chiusura di strade</option>
+        <option value="3">Tipo 3 — grande evento, chiusure e modifiche alla viabilità</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="pl-sub">Cause di esclusione — art. 3</div>
+  <div class="pills">
+    <div class="pill" id="plAE">Funzioni istituzionali, art. 12 C.d.S., emergenza o disposizione Autorità di P.S. (lett. a–e)</div>
+    <div class="pill" id="plF">Manifestazione politica, elettorale, sindacale o a sostegno di diritti costituzionali (lett. f)</div>
+    <div class="pill" id="plG">Evento istituzionale, religioso, festa patronale o cerimonia funebre (lett. g)</div>
+    <div class="pill" id="plH">Patrocinio con contributi finanziari e delibera di interesse pubblico (lett. h)</div>
+    <div class="pill" id="plI">Delibera di Giunta: interesse pubblico per valorizzazione territorio o patrimonio (lett. i)</div>
+    <div class="pill" id="plJ">Senza lucro: diritti fondamentali, persone fragili, educazione motoria o stradale (lett. j)</div>
+    <div class="pill" id="plK">Delibera di Consiglio Municipale — solo eventi di tipo 0-1 (lett. k)</div>
+  </div>
+
+  <div class="pl-sub">Indici di scopo di lucro — art. 2, c. 3</div>
+  <div class="pills">
+    <div class="pill" id="plBiglietto">Biglietto a pagamento o corrispettivo per l'accesso</div>
+    <div class="pill" id="plSponsor">Sponsorizzazioni commerciali</div>
+    <div class="pill" id="plAccessorie">Attività accessorie con profitto economico</div>
+  </div>
+
+  <div class="pl-box" id="plBox">
+    <div class="pl-esito">Esito</div>
+    <div class="pl-tit" id="plTit">—</div>
+    <div class="pl-body" id="plBody"></div>
+    <div class="pl-list" id="plList"></div>
+  </div>
+</div>
+
+<!-- ══════════ VERDETTO ══════════ -->
+<div class="verdict is-warn" id="verdict">
+  <div class="v-label">Orientamento per la riunione</div>
+  <div class="v-answer" id="vAnswer">In compilazione</div>
+  <div class="v-sub" id="vSub">Compila le sezioni per ottenere l'orientamento sul parere.</div>
+  <div class="v-list" id="vList"></div>
+</div>
+
+<div class="actions">
+  <button class="btn primary" onclick="window.print()">Stampa scheda per la riunione</button>
+  <button class="btn" onclick="location.reload()">Nuova valutazione</button>
+</div>
+
+<p class="credit">© Ideato dall'A.C. Ferrara</p>
+<p class="disclaimer">Strumento di supporto interno alla valutazione preliminare. Non sostituisce il parere collegiale della Commissione di Vigilanza, la validazione del piano di soccorso da parte del Servizio di Emergenza Territoriale 118, né la verifica puntuale degli atti. Le soglie dell'algoritmo di Maurer costituiscono dotazioni minime: verificare l'eventuale recepimento regionale (Regione Campania) che può prevedere criteri più restrittivi. Aggiornato al quadro normativo di luglio 2026.</p>
+
+</div>
+
+<script>
+/* ───────────── stato pill ───────────── */
+const pills = {};
+['pGiornoDopo','pVincoli','pStrutture','p142','pSomm','pOp',
+ 'plAE','plF','plG','plH','plI','plJ','plK','plBiglietto','plSponsor','plAccessorie'].forEach(id=>{
+  pills[id]=false;
+  document.getElementById(id).addEventListener('click',e=>{
+    pills[id]=!pills[id];
+    e.currentTarget.classList.toggle('on',pills[id]);
+    recalc();
+  });
+});
+
+/* ───────────── art. 80: scelta esplicita a tre stati ───────────── */
+let art80State='tbd';
+function setArt80(v){
+  art80State=v;
+  document.querySelectorAll('#segA80 button').forEach(b=>b.classList.toggle('sel',b.dataset.v===v));
+  if(typeof recalc==='function') recalc();
+}
+document.getElementById('segA80').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(b) setArt80(b.dataset.v);
+});
+
+/* ───────────── checklist ───────────── */
+const CHK = [
+ {id:'c_pem', fase:'rel', name:"Piano di emergenza ed evacuazione con planimetrie", ref:"Circ. Gabrielli 7/6/2017 · Circ. Piantedosi 18/7/2018", ess:true},
+ {id:'c_esodo', fase:'rel', name:"Calcolo del massimo affollamento e verifica vie di esodo", ref:"D.M. 19/8/1996 · Circ. 11464/2017 VV.F.", ess:true},
+ {id:'c_vvf', fase:'rel', name:"Relazione tecnica di prevenzione incendi a firma di professionista", ref:"D.M. 19/8/1996 — obbligatoria anche in regime SCIA 38-bis", ess:true},
+ {id:'c_ele', fase:'post', name:"Dichiarazione di conformità impianti elettrici e illuminazione di emergenza", ref:"D.M. 37/2008", ess:true},
+ {id:'c_str', fase:'post', name:"Certificazioni di idoneità statica / corretto montaggio palchi e strutture", ref:"D.Lgs. 81/2008 · D.I. 22/7/2014", ess:true, auto:'strutture'},
+ {id:'c_san', fase:'rel', name:"Piano di soccorso sanitario comunicato al SET 118", ref:"Accordo CSR 5/8/2014 n. 91", ess:true},
+ {id:'c_sec', fase:'rel', name:"Operatori di sicurezza / addetti antincendio in numero adeguato", ref:"Circ. Piantedosi 18/7/2018 · D.M. 19/8/1996", ess:false},
+ {id:'c_acc', fase:'rel', name:"Gestione accessi, prefiltraggio e sistema di conteggio presenze", ref:"Circ. Gabrielli 7/6/2017 (security)", ess:false},
+ {id:'c_vetro', fase:'terzi', name:"Divieto vendita bevande in vetro e lattine nell'area evento", ref:"Circ. Gabrielli 7/6/2017", ess:false, auto:'somm'},
+ {id:'c_palchi', fase:'post', name:"Documentazione Decreto Palchi: calcolo, collaudo e corretto montaggio", ref:"D.I. 22/7/2014 · Circ. 35/2014 — palchi, americane, torri", ess:true, auto:'strutture'},
+ {id:'c_security', fase:'rel', name:"Tabella di classificazione del rischio (security)", ref:"Circ. M.I. 11001/110(10) del 28/7/2017", ess:false},
+ {id:'c_suolo', fase:'terzi', name:"Concessione occupazione suolo pubblico e ordinanze viabilità", ref:"Regolamenti comunali · C.d.S.", ess:false},
+ {id:'c_acuDoc', fase:'rel', name:"Planimetria delle sorgenti sonore e valutazione previsionale ai recettori", ref:"Art. 13 PZA — carenza tipica rilevata dall'Area Ambiente", ess:false},
+ {id:'c_acuPost', fase:'post', name:"Relazione tecnica di verifica entro il giorno successivo alla prima serata", ref:"Art. 13 PZA — conferma dei valori o misure di mitigazione", ess:false},
+ {id:'c_rumore', fase:'terzi', name:"Valutazione previsionale di impatto acustico / deroga", ref:"L. 447/1995 · normativa regionale", ess:false},
+ {id:'c_rct', fase:'terzi', name:"Polizza assicurativa RCT dell'organizzatore", ref:"Prassi amministrativa", ess:false},
+];
+const chkState = {};
+const chkEl = document.getElementById('checklist');
+CHK.forEach(c=>{
+  chkState[c.id]='none';
+  const row=document.createElement('div'); row.className='chk';
+  const FASE={rel:['in relazione','tag-rel'],post:['post-allestimento','tag-post'],terzi:['altro procedimento','tag-terzi']};
+  const fz=FASE[c.fase]||FASE.rel;
+  if(c.ess) row.classList.add('is-ess');
+  row.innerHTML = `<div class="c-txt"><div class="c-name">${c.name}${c.ess?'<span class="c-tag tag-ess">essenziale</span>':''}<span class="c-tag tag-fase">${fz[0]}</span></div><div class="c-ref">${c.ref}</div></div>
+  <div class="tri" data-id="${c.id}">
+    <button data-v="ok">Presente</button><button data-v="no">Mancante</button><button data-v="na">N.A.</button>
+  </div>`;
+  chkEl.appendChild(row);
+});
+chkEl.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b)return;
+  const id=b.parentElement.dataset.id, v=b.dataset.v;
+  chkState[id]= chkState[id]===v ? 'none' : v;
+  [...b.parentElement.children].forEach(x=>x.className='');
+  if(chkState[id]!=='none') b.className='sel-'+chkState[id];
+  recalc();
+});
+
+/* ───────────── Maurer — Accordo CSR 91/2014 All. 2 ───────────── */
+function maurerPts(n){
+  if(!n||n<=0) return 0;
+  if(n<=500) return 1; if(n<=1000) return 2; if(n<=1500) return 3;
+  if(n<=3000) return 4; if(n<=6000) return 5; if(n<=10000) return 6;
+  if(n<=20000) return 7;
+  return 7 + Math.ceil((n-20000)/10000);
+}
+function lookup(t,score){ for(const [max,val] of t){ if(score<=max) return val; } return t[t.length-1][1]; }
+const T_SOC =[[6.0,0],[25.5,1],[45.5,2],[60.5,3],[75.5,4],[100,5],[Infinity,6]];
+const T_TRA =[[4.0,0],[13,1],[25,2],[40,3],[60,4],[80,5],[100,6],[Infinity,8]];
+const T_PIED=[[2.0,0],[4,3],[13.5,5],[22,10],[40,20],[60,30],[80,40],[100,80],[Infinity,120]];
+const T_MED =[[13,0],[30,1],[60,2],[90,3],[Infinity,4]];
+
+/* ───────────── util ───────────── */
+const $=id=>document.getElementById(id);
+const num=id=>parseFloat($(id).value)||0;
+['tipologia','affluenza','oraInizio','oraFine','capienza','mPrevisti','mLuogo','mTipo','mVip','ambPreviste','plTitolarita','plTipo','acGiorni','acPregressi'].forEach(id=>{
+  $(id).addEventListener('input',recalc); $(id).addEventListener('change',recalc);
+});
+/* auto-sync affluenza → previsti Maurer se vuoto */
+$('affluenza').addEventListener('input',()=>{ if(!$('mPrevisti').value || $('mPrevisti').dataset.auto==='1'){ $('mPrevisti').value=$('affluenza').value; $('mPrevisti').dataset.auto='1'; } recalc(); });
+$('mPrevisti').addEventListener('input',()=>{ $('mPrevisti').dataset.auto='0'; });
+
+function timeMin(v){ if(!v) return null; const [h,m]=v.split(':').map(Number); return h*60+m; }
+
+/* toggle box esplicativo artt. 142-143 */
+document.getElementById('tgl142').addEventListener('click',()=>{
+  const bx=document.getElementById('box142');
+  bx.classList.toggle('open');
+  document.getElementById('tgl142').textContent = bx.classList.contains('open')
+    ? 'ⓘ Nascondi spiegazione artt. 142-143'
+    : 'ⓘ Cosa sono i casi degli artt. 142 e 143?';
+});
+
+/* ═══════════ MOTORE DI ANALISI DOCUMENTALE ═══════════ */
+function normTxt(t){
+  return t.replace(/\u00a0/g,' ').replace(/[\u2010-\u2015]/g,'-').replace(/[ \t]+/g,' ');
+}
+function frasi(t){
+  return t.replace(/\n+/g,' ').split(/[.;!?]\s+/).map(s=>s.trim()).filter(s=>s.length>3);
+}
+
+/* — intervalli orari — */
+function extOrari(t){
+  const map=new Map(); const re=/(\d{1,2})[:.](\d{2})\s*[-–—]{1,2}\s*(\d{1,2})[:.](\d{2})/g; let m;
+  while((m=re.exec(t))){
+    const k=`${String(m[1]).padStart(2,'0')}:${m[2]}–${String(m[3]).padStart(2,'0')}:${m[4]}`;
+    map.set(k,(map.get(k)||0)+1);
+  }
+  return [...map.entries()].sort((a,b)=>b[1]-a[1]).map(([range,n])=>({range,n}));
+}
+
+/* — capienze / affollamenti — */
+const REG_CTX=/oltre\s*\d|superiore a\s*\d|non è richiesta|sempre a rischio|ogni \d+\s?mq|ogni \d+ persone|da considerarsi/i;
+function extCapienze(t){
+  const seen=new Map();
+  const pats=[
+    /affollament\w*[^.\n]{0,70}?(\d{1,3}(?:\.\d{3})?)\s*persone/gi,
+    /capienza[^.\n]{0,70}?(?:n\.\s*)?(\d{1,3}(?:\.\d{3})?)\s*(?:persone|spettatori)/gi,
+    /fissat\w[^.\n]{0,45}?(\d{1,3}(?:\.\d{3})?)\s*persone/gi,
+    /(\d{1,3}(?:\.\d{3})?)\s*persone\s*(?:in piedi|max\b)/gi,
+    /(?:inferiore o pari|pari o inferiore|non superiore) a\s*(?:n\.\s*)?(\d{1,3}(?:\.\d{3})?)\s*(?:persone|spettatori)/gi,
+    /(?:capacità ricettiva|capienza massima)[^.\n]{0,45}?(?:n\.\s*)?(\d{1,3}(?:\.\d{3})?)/gi
+  ];
+  pats.forEach(re=>{ let m; while((m=re.exec(t))){
+    const ctx=t.slice(Math.max(0,m.index-70), m.index+m[0].length+40).replace(/\s+/g,' ');
+    const v=parseInt(String(m[1]).replace('.',''),10);
+    if(!v||v>50000) continue;
+    if(REG_CTX.test(ctx)&&v>=5000) continue;
+    if(!seen.has(v)) seen.set(v,{val:v,ctx:ctx.trim(),n:0});
+    seen.get(v).n++;
+  }});
+  return [...seen.values()].sort((a,b)=>b.n-a.n);
+}
+
+/* — altezze palco/pedana in cm — */
+function extAltezze(t){
+  const out=new Map();
+  const add=(cm,ctx)=>{
+    if(!(cm>0&&cm<=400)) return;
+    if(!/palco|pedana/i.test(ctx)) return;
+    const k=Math.round(cm);
+    if(!out.has(k)) out.set(k,{cm:k,ctx:ctx.replace(/\s+/g,' ').trim()});
+  };
+  let m,re;
+  re=/h\s*=\s*(\d+(?:[.,]\d+)?)\s*m\b/gi;
+  while((m=re.exec(t))) add(parseFloat(m[1].replace(',','.'))*100, t.slice(Math.max(0,m.index-140),m.index+50));
+  re=/altezz\w[^.\n]{0,55}?(\d+(?:[.,]\d+)?)\s*m\b/gi;
+  while((m=re.exec(t))) add(parseFloat(m[1].replace(',','.'))*100, t.slice(Math.max(0,m.index-120),m.index+60));
+  re=/altezz\w[^.\n]{0,55}?(\d{2,3})\s*cm\b/gi;
+  while((m=re.exec(t))) add(parseInt(m[1],10), t.slice(Math.max(0,m.index-120),m.index+60));
+  return [...out.values()].sort((a,b)=>a.cm-b.cm);
+}
+
+/* — siti elencati (eventi diffusi) — */
+function extSiti(t){
+  const out=new Set(); let m;
+  const re=/[-–•;]\s*((?:Piazza|Largo|Monte|P\.zza)\s+[^\n;.]{2,55})[;.\n]/g;
+  while((m=re.exec(t))){
+    const v=m[1].trim().replace(/[.;]$/,'');
+    if(/\s[-–]\s/.test(v)) continue;              // riga di copertina con piu' siti
+    if(/\b(?:il|del|della|per|con)\b/i.test(v)) continue;
+    out.add(v);
+  }
+  return [...out];
+}
+const NUMW={due:2,tre:3,quattro:4,cinque:5,sei:6,sette:7,otto:8,nove:9,dieci:10};
+function extNumPiazze(t){
+  const s=new Set(); let m;
+  const re=/\b(due|tre|quattro|cinque|sei|sette|otto|nove|dieci|\d{1,2})\s+piazze\b/gi;
+  while((m=re.exec(t))){ const w=m[1].toLowerCase(); const v=NUMW[w]||parseInt(w,10); if(v) s.add(v); }
+  return [...s];
+}
+
+/* — indizi di regime — */
+function extRegime(t){
+  return {
+    noArt80: /non\s+soggett\w*\s+all['’]?\s*art[\.\s]*80|non\s+sono\s+soggett\w*\s+all['’]?\s*art[\.\s]*80/i.test(t),
+    titoloIX: /titolo\s+IX/i.test(t),
+    art80: /agibilit[àa][^.\n]{0,45}art[\.\s]*80|art[\.\s]*80\s+del\s+TULPS/i.test(t),
+    scia38: /38\s*[-–]?\s*bis/i.test(t),
+    art141: /art[\.\s]*141/i.test(t),
+    diffuso: /evento diffuso/i.test(t),
+    maurer: /maurer/i.test(t),
+    sanit118: /\b118\b|SET\s*118|D\.?D\.?\s*n?\.?\s*77\b/i.test(t),
+    rischioSec: /11001\/110|classificazion\w+ del rischio|SCORE TOTALE/i.test(t)
+  };
+}
+
+/* — checklist automatica con distinzione impegni futuri — */
+const DEFER=/sar[àa]\s+(?:cura|onere)|si impegna a produrre|dovr[àa]\s+(?:essere\s+)?(?:redigere|redatto|prodott|acquisit)|dovranno\s+(?:pertanto\s+)?provvedere|non rientrano nell['’]incarico|saranno\s+(?:inoltre\s+)?fornit|a cura dell['’]organizzatore|onere dell['’]organizzatore/i;
+const KWMAP=[
+ {id:'c_pem',   label:"piano di emergenza ed evacuazione", re:/piano di (?:sicurezza ed )?emergenza|piano di emergenza/i},
+ {id:'c_esodo', label:"affollamento e vie di esodo",       re:/vie di esodo|misure per l['’]esodo|massimo affollamento|deflusso/i},
+ {id:'c_vvf',   label:"relazione prevenzione incendi",     re:/D\.?M\.?\s*19[\/.]0?8[\/.]1996|regola tecnica di prevenzione incendi/i},
+ {id:'c_ele',   label:"conformità impianti elettrici",     re:/D\.?M\.?\s*(?:n\.?\s*)?37\/(?:0?8|2008)|dichiarazione di conformità/i},
+ {id:'c_str',   label:"collaudo e montaggio strutture",    re:/collaudo delle strutture|corretto montaggio|idoneità statica/i},
+ {id:'c_san',   label:"piano di soccorso sanitario",       re:/piano di soccorso|assistenza sanitaria|maurer|\b118\b|primo soccorso/i},
+ {id:'c_sec',   label:"operatori di sicurezza",            re:/operatori (?:di|della) sicurezza|addett\w+ antincendio|servizio d['’]ordine/i},
+ {id:'c_rumore',label:"impatto acustico",                  re:/inquinamento acustico|zonizzazione acustica|447\/1995|D\.?P\.?C\.?M\.?\s*14[\.\/]11/i},
+ {id:'c_suolo', label:"occupazione suolo pubblico",        re:/suolo pubblico|concessione temporanea di suolo/i},
+];
+function extChecklist(t){
+  const fr=frasi(t); const res={};
+  KWMAP.forEach(k=>{
+    const hit=fr.filter(s=>k.re.test(s));
+    if(!hit.length){ res[k.id]={stato:'assente',label:k.label}; return; }
+    const rinviati=hit.filter(s=>DEFER.test(s));
+    if(rinviati.length) res[k.id]={stato:'promesso',label:k.label,ctx:rinviati[0].slice(0,180)};
+    else res[k.id]={stato:'presente',label:k.label,ctx:hit[0].slice(0,180)};
+  });
+  return res;
+}
+
+/* ═══════════ ANALISI COMPLESSIVA ═══════════ */
+function analizza(docs){
+  const all=normTxt(docs.map(d=>d.text).join('\n\n'));
+  const F=[];
+  const orari=extOrari(all), cap=extCapienze(all), alt=extAltezze(all);
+  const siti=extSiti(all), numP=extNumPiazze(all), R=extRegime(all), chk=extChecklist(all);
+
+  /* incoerenze */
+  if(orari.length>1)
+    F.push({t:'crit',m:`Orari discordanti nei documenti: ${orari.map(o=>o.range).join('  ·  ')}. Il campo orario non viene precompilato: va accertato quale sia quello effettivamente richiesto e autorizzabile.`});
+  else if(orari.length===1)
+    F.push({t:'ok',m:`Orario rilevato: ${orari[0].range}.`});
+
+  if(R.noArt80){
+    const over=alt.filter(a=>a.cm>80);
+    if(over.length)
+      F.push({t:'crit',m:`Contraddizione sul presupposto dell'art. 80: si dichiara la manifestazione non soggetta ad agibilità (palco/pedana entro 80 cm), ma nei documenti compare una struttura di ${over.map(a=>a.cm+' cm').join(', ')}. Il presupposto va verificato.`,q:over[0].ctx});
+    else
+      F.push({t:'info',m:"I documenti dichiarano la manifestazione non soggetta all'art. 80 TULPS: verificare l'assenza di strutture destinate allo stazionamento del pubblico."});
+  }
+  if(R.titoloIX)
+    F.push({t:'info',m:"Area qualificata come luogo o spazio all'aperto ai sensi del Titolo IX del D.M. 19/8/1996, privo di strutture per lo stazionamento del pubblico: è dovuta la sola licenza ex art. 68, senza agibilità ex art. 80."});
+
+  if(numP.length>1)
+    F.push({t:'crit',m:`I documenti dichiarano un numero diverso di siti: ${numP.sort((a,b)=>a-b).join(' e ')} piazze. La domanda e le relazioni tecniche non coincidono sull'oggetto della licenza.`});
+  if(siti.length && numP.length===1 && !numP.includes(siti.length))
+    F.push({t:'crit',m:`Numero dei siti discordante: i documenti ne dichiarano ${numP.join('/')} ma ne elencano ${siti.length} (${siti.join('; ')}). Va definito con esattezza l'oggetto della licenza.`});
+  else if(siti.length>1)
+    F.push({t:'info',m:`Siti elencati (${siti.length}): ${siti.join('; ')}.`});
+
+  if(R.diffuso)
+    F.push({t:'warn',m:"Evento diffuso su più siti: affollamento, allestimenti e dispositivo di soccorso vanno valutati per ciascun sito, non cumulativamente."});
+
+  if(cap.length>1)
+    F.push({t:'warn',m:`Valori di affollamento diversi: ${cap.map(c=>c.val).join(', ')} persone. Verificare quale sia la capienza massima per ciascun sito.`});
+  else if(cap.length===1)
+    F.push({t:'ok',m:`Affollamento massimo rilevato: ${cap[0].val} persone.`});
+
+  /* dispositivo sanitario */
+  if(!R.maurer)
+    F.push({t:'warn',m:"Non risulta applicato l'algoritmo di Maurer né un dimensionamento del dispositivo sanitario: richiedere il piano di soccorso con comunicazione al SET 118 (Accordo CSR 5/8/2014 n. 91; D.D. Campania n. 77/2017)."});
+  if(R.sanit118 && !R.maurer)
+    F.push({t:'info',m:"I documenti richiamano il riferimento sanitario regionale ma senza calcolo delle risorse: usare la sezione Maurer per quantificarle."});
+
+  /* asseverazione parziale */
+  if(/non rientran\w+ nell['’]incarico|non rientra nell['’]incarico/i.test(all))
+    F.push({t:'crit',m:"Il tecnico esclude espressamente dal proprio incarico progettazione, calcolo e collaudo di parte delle strutture: l'asseverazione è parziale e le certificazioni mancanti vanno acquisite prima dell'evento."});
+
+  /* rischio security */
+  if(R.rischioSec)
+    F.push({t:'ok',m:"Presente la tabella di classificazione del rischio security (Circ. M.I. 11001/110(10) del 28/7/2017)."});
+  else
+    F.push({t:'warn',m:"Non risulta la tabella di classificazione del rischio security (Circ. M.I. 11001/110(10) del 28/7/2017): richiederla per il dimensionamento degli operatori."});
+
+  /* checklist */
+  Object.entries(chk).forEach(([id,v])=>{
+    if(v.stato==='promesso'){
+      const post=['c_ele','c_str','c_palchi'].includes(id);
+      F.push({t: post?'info':'warn',
+        m: post
+          ? `«${v.label}»: compare come impegno futuro, ma è documento che si forma dopo l'allestimento. Coerente con la fase: da prescrivere e verificare prima dell'esercizio.`
+          : `«${v.label}»: nei documenti compare come impegno futuro dell'organizzatore, non come atto già prodotto — ma dovrebbe già risultare dalla relazione. Da richiedere ora.`,
+        q:v.ctx});
+    }
+    else if(v.stato==='assente')
+      F.push({t:'warn',m:`«${v.label}»: nessun riscontro nei documenti caricati.`});
+  });
+
+  const prefill={
+    oraInizio: orari.length===1?orari[0].range.split('–')[0]:null,
+    oraFine:   orari.length===1?orari[0].range.split('–')[1]:null,
+    orariAmbigui: orari.length>1?orari.map(o=>o.range):null,
+    capienza:  cap.length?cap[0].val:null,
+    art80:     (R.noArt80||R.titoloIX) ? 'no' : (R.art80 ? 'si' : null),
+    chk
+  };
+  return {findings:F, prefill, meta:{orari,cap,alt,siti,numP,R}};
+}
+
+/* ═══════════ UI LETTURA PDF ═══════════ */
+if(typeof pdfjsLib!=='undefined')
+  pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let DOCS=[], PREFILL=null;
+
+async function leggiPdf(file){
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let txt='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const pg=await pdf.getPage(i);
+    const c=await pg.getTextContent();
+    txt+=c.items.map(it=>it.str).join(' ')+'\n';
+  }
+  return txt;
+}
+
+function renderFindings(F){
+  const box=$('findings'); box.innerHTML='';
+  const ic={crit:'✕',warn:'!',ok:'✓',info:'›'};
+  const ord={crit:0,warn:1,info:2,ok:3};
+  F.slice().sort((a,b)=>ord[a.t]-ord[b.t]).forEach(f=>{
+    const d=document.createElement('div');
+    d.className='finding '+f.t;
+    d.innerHTML='<span class="fic">'+ic[f.t]+'</span><span>'+f.m+
+      (f.q?'<span class="fq">« '+f.q.replace(/[<>]/g,'')+' »</span>':'')+'</span>';
+    box.appendChild(d);
+  });
+}
+
+async function processaFile(files){
+  if(typeof pdfjsLib==='undefined'){
+    $('findings').innerHTML='<div class="finding crit"><span class="fic">✕</span><span>Libreria di lettura PDF non disponibile: serve una connessione di rete al primo caricamento della pagina.</span></div>';
+    return;
+  }
+  $('pdfSpin').style.display='block';
+  for(const f of files){
+    if(f.type!=='application/pdf' && !/\.pdf$/i.test(f.name)) continue;
+    try{
+      const txt=await leggiPdf(f);
+      DOCS.push({name:f.name,text:txt});
+    }catch(e){
+      DOCS.push({name:f.name,text:'',errore:true});
+    }
+  }
+  $('pdfSpin').style.display='none';
+  $('fileList').innerHTML=DOCS.map(d=>'<div class="fileitem">'+(d.errore?'✕':'<b>✓</b>')+' '+d.name+(d.errore?' — illeggibile':' — '+d.text.length+' caratteri')+'</div>').join('');
+  const validi=DOCS.filter(d=>!d.errore && d.text.length>50);
+  if(!validi.length) return;
+  const r=analizza(validi);
+  PREFILL=r.prefill;
+  renderFindings(r.findings);
+  $('applyBar').style.display='flex';
+}
+
+function setChk(id,v){
+  chkState[id]=v;
+  const tri=document.querySelector('.tri[data-id="'+id+'"]');
+  if(!tri) return;
+  [...tri.children].forEach(x=>x.className='');
+  if(v!=='none'){ const b=tri.querySelector('button[data-v="'+v+'"]'); if(b) b.className='sel-'+v; }
+}
+function setPill(id,on){
+  if(pills[id]===on) return;
+  pills[id]=on;
+  document.getElementById(id).classList.toggle('on',on);
+}
+
+$('dropZone').addEventListener('click',()=>$('pdfInput').click());
+$('pdfInput').addEventListener('change',e=>processaFile([...e.target.files]));
+['dragover','dragenter'].forEach(ev=>$('dropZone').addEventListener(ev,e=>{e.preventDefault();$('dropZone').classList.add('over');}));
+['dragleave','drop'].forEach(ev=>$('dropZone').addEventListener(ev,e=>{e.preventDefault();$('dropZone').classList.remove('over');}));
+$('dropZone').addEventListener('drop',e=>processaFile([...e.dataTransfer.files]));
+
+$('btnApply').addEventListener('click',()=>{
+  if(!PREFILL) return;
+  if(PREFILL.oraInizio) $('oraInizio').value=PREFILL.oraInizio;
+  if(PREFILL.oraFine)   $('oraFine').value=PREFILL.oraFine;
+  if(PREFILL.capienza){
+    $('affluenza').value=PREFILL.capienza;
+    $('capienza').value=PREFILL.capienza;
+    $('mPrevisti').value=PREFILL.capienza;
+  }
+  if(PREFILL.art80) setArt80(PREFILL.art80);
+  Object.entries(PREFILL.chk||{}).forEach(([id,v])=>{
+    if(v.stato==='presente') setChk(id,'ok');
+    else if(v.stato==='promesso') setChk(id,'no');
+  });
+  recalc();
+  $('btnApply').textContent='Dati riportati nelle sezioni ✓';
+  setTimeout(()=>{$('btnApply').textContent='Precompila le sezioni con questi dati';},2500);
+});
+$('btnClear').addEventListener('click',()=>{
+  DOCS=[];PREFILL=null;
+  $('fileList').innerHTML='';$('findings').innerHTML='';$('applyBar').style.display='none';
+  $('pdfInput').value='';
+});
+
+
+/* ───────────── regime autorizzativo ───────────── */
+function computeRegime(){
+  const tip=$('tipologia').value;
+  const aff=num('affluenza');
+  const ti=timeMin($('oraInizio').value), tf=timeMin($('oraFine').value);
+  const nextDay=pills.pGiornoDopo;
+  const cultural=['teatro','musica','danza','musical','cinema'].includes(tip);
+  const inWindow = ti!==null && tf!==null && ti>=480 && (nextDay ? tf<=60 : true);
+  const entro24 = !nextDay; // conclusione entro le ore 24 del giorno di inizio
+
+  const a80 = art80State;        // 'tbd' | 'no' | 'si'
+  const art80 = a80==='si';
+  let key,title,body,ref,tone='blue';
+  let alt=null; // { title, body, ref } → regime alternativo ammesso
+
+  // riferimenti riutilizzabili
+  const SCIA_TITLE="SCIA art. 38-bis D.L. 76/2020 — regime semplificato (strutturale dal 1/1/2025)";
+  const SCIA_BODY="Spettacolo dal vivo culturale (teatro, musica, danza, musical, cinema, rassegne e festival) fino a 2.000 spettatori, in orario 8:00–1:00, senza vincoli sull'area: è sufficiente la SCIA al SUAP corredata da relazione tecnica di professionista che attesta la rispondenza al D.M. 19/8/1996. Sostituisce licenza e parere CCVLPS. Restano i controlli successivi (60 gg) e le sanzioni penali per dichiarazioni mendaci.";
+  const SCIA_REF="Art. 38-bis D.L. 76/2020 conv. L. 120/2020 · art. 7 c.2 D.L. 201/2024 · Circ. 15015/2024 · D.M. 19/8/1996";
+  const T141_TITLE="Licenza artt. 68/80 TULPS — relazione tecnica sostitutiva (≤ 200 persone)";
+  const T141_BODY="Fino a 200 partecipanti con conclusione entro le ore 24 del giorno di inizio: le verifiche della Commissione di Vigilanza sono sostituite dalla relazione tecnica di un professionista iscritto all'albo (ingegneri, architetti, periti industriali o geometri). Restano necessarie la licenza di esercizio ex art. 68 e l'agibilità ex art. 80.";
+  const T141_REF="Art. 141, c. 2, Reg. es. TULPS (R.D. 635/1940, come mod. D.P.R. 311/2001)";
+
+  if(pills.p142 || aff>5000){
+    key='prov';
+    title="Regime ordinario — Commissione PROVINCIALE di vigilanza";
+    body=(a80==='si'?"Licenza ex artt. 68/69 TULPS e agibilità ex art. 80. ":a80==='no'?"Licenza ex artt. 68/69 TULPS; il luogo non è soggetto ad agibilità ex art. 80, ma per le dimensioni resta la verifica provinciale. ":"Licenza ex artt. 68/69 TULPS; l'eventuale agibilità ex art. 80 dipende dalla presenza di strutture per il pubblico, ancora da determinare. ")+"La verifica di sicurezza compete alla Commissione Provinciale di Vigilanza: affluenza superiore a 5.000 persone, cinema/teatri e spettacoli viaggianti oltre 1.300 spettatori, parchi divertimento e attrazioni meccaniche, ovvero progetti di costruzione o sostanziale rinnovazione soggetti ad approvazione prefettizia (art. 143). Nessuna semplificazione applicabile: la SCIA 38-bis opera solo fuori da questi casi.";
+    ref="TULPS artt. 68-69-80 · Reg. es. artt. 142-143 R.D. 635/1940 (D.P.R. 311/2001)";
+    tone='amber';
+  } else if(tip==='ballo'){
+    key='ballo';
+    title="Regime ordinario — licenza + CCVLPS (SCIA 38-bis esclusa)";
+    body="Per trattenimenti danzanti e discoteche il pubblico partecipa attivamente al ballo: la Circolare 15015/2024 esclude espressamente l'applicazione del regime semplificato. Servono licenza ex artt. 68/69 TULPS, agibilità ex art. 80 e parere della Commissione Comunale di Vigilanza.";
+    ref="Circ. Min. Interno 7/5/2024 n. 15015 · TULPS artt. 68-69-80";
+    tone='amber';
+  } else if(cultural && aff>0 && aff<=200 && inWindow && !pills.pVincoli){
+    // ── SOVRAPPOSIZIONE: sotto le 200 persone convivono 38-bis e art. 141 ──
+    key='scia+141';
+    title=SCIA_TITLE;
+    body=SCIA_BODY + " Nota: sotto le 200 persone questo regime si sovrappone alla licenza ex art. 141 (vedi sotto); la scelta dipende dal titolo che l'organizzatore presenta e dalla prassi dell'ufficio.";
+    ref=SCIA_REF;
+    if(a80==='si') alt={title:T141_TITLE, body:T141_BODY + " È la strada seguita, ad esempio, quando l'organizzatore deposita una domanda di licenza anziché una SCIA.", ref:T141_REF};
+    else if(a80==='no'){ key='scia'; body=SCIA_BODY; }
+    else { key='scia'; body=SCIA_BODY + " Da determinare l'art. 80: se il luogo ospitasse strutture per lo stazionamento del pubblico, sotto le 200 persone si aprirebbe in alternativa anche la licenza con relazione tecnica ex art. 141."; }
+  } else if(cultural && aff>0 && aff<=2000 && inWindow && !pills.pVincoli){
+    key='scia';
+    title=SCIA_TITLE;
+    body=SCIA_BODY;
+    ref=SCIA_REF;
+  } else if(a80==='tbd'){
+    key='tbd'; tone='amber';
+    title="Regime non ancora determinabile — definire l'art. 80";
+    body="Occorre prima stabilire se il luogo ospita strutture specificatamente destinate allo stazionamento del pubblico. In caso affermativo è locale di pubblico spettacolo: licenza ex artt. 68/69, agibilità ex art. 80 e parere della Commissione Comunale di Vigilanza"+((aff>0&&aff<=200&&entro24)?", sostituibile dalla relazione tecnica di un professionista ex art. 141, essendo la capienza entro le 200 persone":"")+". In caso negativo si applica il Titolo IX del D.M. 19/8/1996: sola licenza ex art. 68, senza agibilità né parere della Commissione.";
+    ref="TULPS artt. 68-69-80 · Reg. es. art. 141 · D.M. 19/8/1996 Titolo IX";
+  } else if(a80==='no'){
+    key='titIX';
+    title="Licenza art. 68 TULPS — luogo all'aperto ex Titolo IX, senza agibilità";
+    body="Spazio all'aperto privo di strutture destinate allo stazionamento del pubblico: il luogo non è soggetto ad agibilità ex art. 80, sicché non vi è alcun titolo di agibilità da rilasciare né parere della Commissione di Vigilanza da acquisire su di esso. Occorre la sola licenza di esercizio ex art. 68, mentre la sicurezza è presidiata dalla relazione tecnica del professionista secondo il Titolo IX del D.M. 19/8/1996 e dagli adempimenti di safety e security. La relazione tecnica sostitutiva dell'art. 141 non viene in rilievo, perché non vi sono verifiche di agibilità da sostituire.";
+    ref="TULPS art. 68 · D.M. 19/8/1996 Titolo IX · Circ. Gabrielli 7/6/2017 · Circ. Piantedosi 18/7/2018";
+  } else if(aff>0 && aff<=200 && entro24){
+    key='141';
+    title=T141_TITLE;
+    body=T141_BODY;
+    ref=T141_REF;
+  } else {
+    key='ord';
+    title="Regime ordinario — licenza + parere CCVLPS";
+    body="Sono previste strutture destinate allo stazionamento del pubblico: il luogo è locale di pubblico spettacolo. Occorrono licenza ex artt. 68/69 TULPS, agibilità ex art. 80 e parere della Commissione Comunale di Vigilanza sui Locali di Pubblico Spettacolo, con esame del progetto ed eventuale sopralluogo." + (pills.pVincoli && cultural && aff<=2000 ? " Nota: la SCIA 38-bis sarebbe astrattamente applicabile per tipologia e numeri, ma è esclusa dalla presenza di vincoli ambientali/paesaggistici/culturali sull'area." : "");
+    ref="TULPS artt. 68-69-80 · Reg. es. art. 141 · D.M. 19/8/1996";
+  }
+  const box=$('regimeBox');
+  box.className='regime '+(tone==='amber'?'amber':'blue');
+  $('rgTitle').textContent=title; $('rgBody').textContent=body; $('rgRef').textContent=ref;
+  // ── fork art. 80 / Titolo IX D.M. 19-8-1996 ──
+  const fl=$('rgArt80');
+  if(a80==='tbd'){
+    fl.className='rg-flag tbd';
+    fl.innerHTML="Agibilità ex art. 80 TULPS: DA DETERMINARE<span>Indica sopra se sono previste strutture destinate allo stazionamento del pubblico: finché il dato manca, lo strumento non attribuisce alcun regime e l'istruttoria resta aperta.</span>";
+  } else if(a80==='si'){
+    fl.className='rg-flag due';
+    fl.innerHTML="Agibilità ex art. 80 TULPS: DOVUTA<span>Sono previste sedute, tribune o un'area delimitata destinata allo stazionamento del pubblico: il luogo è locale di pubblico spettacolo e va verificata l'agibilità, oltre alla licenza ex art. 68.</span>";
+  } else {
+    fl.className='rg-flag nondue';
+    fl.innerHTML="Agibilità ex art. 80 TULPS: NON DOVUTA — Titolo IX D.M. 19/8/1996<span>Luogo o spazio all'aperto privo di strutture destinate allo stazionamento del pubblico: è dovuta la sola licenza ex art. 68, con le misure di safety del Titolo IX. Il palco di scena, da solo, non fa scattare l'art. 80.</span>";
+  }
+  const altBox=$('rgAlt');
+  if(alt){
+    altBox.classList.add('show');
+    $('rgAltTitle').textContent=alt.title;
+    $('rgAltBody').textContent=alt.body;
+    $('rgAltRef').textContent=alt.ref;
+  } else {
+    altBox.classList.remove('show');
+  }
+  return {key,title};
+}
+
+
+/* ═══════════ RIBALTAMENTO COSTI POLIZIA LOCALE ═══════════ */
+const PL_ESC=[
+ {id:'plAE', lett:'a–e', txt:"funzioni istituzionali, art. 12 C.d.S., emergenza o disposizione dell'Autorità di P.S."},
+ {id:'plF',  lett:'f',   txt:"manifestazione politica, elettorale, sindacale o a sostegno di diritti costituzionalmente riconosciuti"},
+ {id:'plG',  lett:'g',   txt:"evento istituzionale, di rilevanza religiosa, festa patronale o cerimonia funebre"},
+ {id:'plH',  lett:'h',   txt:"patrocinio del Comune o della Municipalità con contributi finanziari e delibera di interesse pubblico"},
+ {id:'plI',  lett:'i',   txt:"Delibera di Giunta di riconoscimento dell'interesse pubblico"},
+ {id:'plJ',  lett:'j',   txt:"iniziativa senza scopo di lucro per diritti fondamentali, persone fragili o educazione motoria e stradale"},
+ {id:'plK',  lett:'k',   txt:"Delibera di Consiglio Municipale di interesse pubblico per eventi di tipo 0-1"},
+];
+
+function computeRibaltamento(){
+  const tit=$('plTitolarita').value;
+  const tipo=parseInt($('plTipo').value,10);
+  const lucro=pills.plBiglietto||pills.plSponsor||pills.plAccessorie;
+  const attive=PL_ESC.filter(e=>pills[e.id]);
+  const note=[], conflitti=[];
+
+  /* esclusioni non operative */
+  const valide=attive.filter(e=>{
+    if(e.id==='plK' && tipo>1){
+      conflitti.push("La lettera k) opera solo per eventi di tipo 0 e 1: con la classificazione indicata (tipo "+tipo+") l'esclusione non è invocabile.");
+      return false;
+    }
+    if(e.id==='plJ' && lucro){
+      conflitti.push("La lettera j) presuppone l'assenza di scopo di lucro, ma risultano indici di lucro ai sensi dell'art. 2, c. 3: l'esclusione non è invocabile in questi termini.");
+      return false;
+    }
+    return true;
+  });
+
+  let stato,titolo,corpo;
+
+  if(tit==='pubblico'){
+    stato='escluso';
+    titolo="Ribaltamento NON dovuto — evento dell'Amministrazione";
+    corpo="L'evento è organizzato dal Comune, dallo Stato o da altro ente pubblico: rientra nell'esclusione dell'art. 3, lett. f). La circostanza che l'esecuzione sia affidata a un operatore privato non muta la titolarità pubblica dell'iniziativa e non fa sorgere l'obbligo di rimborso.";
+    note.push("Verificare agli atti l'affidamento o l'atto di organizzazione da parte dell'ente.");
+  } else if(tit==='coorg'){
+    stato='escluso';
+    titolo="Ribaltamento NON dovuto — evento co-organizzato";
+    corpo="Evento co-organizzato dall'Amministrazione Comunale o dalla Municipalità: esclusione ex art. 3, lett. f), espressamente subordinata alla previa adozione di Delibera di Giunta Comunale o di Consiglio di Municipalità.";
+    note.push("Acquisire gli estremi della delibera: senza di essa l'esclusione non opera e i costi tornano a carico dell'organizzatore.");
+  } else if(valide.length){
+    stato='escluso';
+    titolo="Ribaltamento NON dovuto — esclusione art. 3, lett. "+valide.map(v=>v.lett).join(', ');
+    corpo="L'evento rientra tra le attività escluse dal Regolamento: "+valide.map(v=>v.txt).join("; ")+".";
+    if(valide.some(v=>['plH','plI','plK'].includes(v.id)))
+      note.push("L'esclusione poggia su un riconoscimento di interesse pubblico: gli estremi della delibera vanno richiamati negli atti del procedimento.");
+    if(lucro)
+      note.push("Attenzione: risultano indici di scopo di lucro. Ai sensi dell'art. 2, c. 3, il lucro costituisce presunzione di assenza di interesse pubblico, superabile solo con Deliberazione di Giunta all'esito di apposita istruttoria.");
+  } else {
+    stato='dovuto';
+    titolo="Ribaltamento DOVUTO — costi a carico dell'organizzatore";
+    corpo="Evento di carattere privato che incide sulla sicurezza e sulla fluidità della circolazione: i costi del personale di Polizia Locale, in servizio ordinario e straordinario, vanno posti a carico del richiedente.";
+    if(lucro) note.push("Gli indici di lucro rilevati fanno presumere l'assenza di interesse pubblico ai sensi dell'art. 2, c. 3.");
+  }
+
+  if(conflitti.length) stato='conflitto';
+
+  /* adempimenti procedurali */
+  const ad=[];
+  if(stato==='dovuto'){
+    ad.push("Alla domanda va allegata la richiesta di destinazione del personale di Polizia Locale (art. 5, c. 4), redatta sul modello dell'Area Sicurezza.");
+    ad.push("Contenuti obbligatori della richiesta (art. 5, c. 7): tipo e modalità dell'attività; data, ora di inizio e fine; generalità del richiedente con codice fiscale o partita IVA; referente per i rapporti con la Polizia Locale; località o percorso stradale; servizi ritenuti necessari; impegno a costituire le garanzie; indirizzo PEC.");
+    ad.push("Se la richiesta manca, il Servizio competente deve darne immediata comunicazione formale agli organizzatori (art. 5, c. 5): è un adempimento del nostro ufficio, non dell'Area Sicurezza.");
+    ad.push("L'Area Sicurezza si esprime entro 10 giorni dal ricevimento e quantifica in via presuntiva le ore/uomo (artt. 5, c. 6 e 6, c. 3).");
+    ad.push("Acconto del 50% dell'importo presunto entro 10 giorni dall'accoglimento della richiesta (art. 8).");
+    ad.push("Saldo entro 10 giorni dalla rendicontazione finale; in difetto, diffida, avviso di accertamento esecutivo e riscossione coattiva con interessi moratori (art. 9).");
+    ad.push("Se il servizio cade di domenica o in giorno di riposo settimanale, resta a carico del privato anche il costo del riposo compensativo (art. 7, cc. 3-4).");
+    if(tipo===0)
+      ad.push("Classificazione tipo 0: non è prevista la redazione di un piano traffico diverso da quello abituale, sicché in concreto non dovrebbero maturare costi aggiuntivi da addebitare.");
+    else
+      ad.push("Il piano traffico deve essere rigorosamente proporzionato alle esigenze aggiuntive dell'evento e alle fasce orarie di maggiore afflusso (art. 2-bis).");
+  } else if(stato==='escluso'){
+    ad.push("Anche in caso di esclusione va comunque valutata con l'Area Sicurezza l'esigenza di servizi di viabilità, che restano a carico dell'Amministrazione.");
+  }
+
+  const box=$('plBox');
+  box.className='pl-box '+stato;
+  $('plTit').textContent = stato==='conflitto' ? "Esclusione non invocabile — verificare" : titolo;
+  $('plBody').textContent = stato==='conflitto' ? "Le condizioni indicate non consentono di applicare l'esclusione selezionata." : corpo;
+  const L=$('plList'); L.innerHTML='';
+  conflitti.forEach(c=>{ const d=document.createElement('div'); d.className='pli bad';
+    d.innerHTML='<span class="pic">✕</span><span>'+c+'</span>'; L.appendChild(d); });
+  note.concat(stato==='conflitto'?[]:ad).forEach(n=>{ const d=document.createElement('div'); d.className='pli';
+    d.innerHTML='<span class="pic">›</span><span>'+n+'</span>'; L.appendChild(d); });
+
+  return {stato,titolo,lettere:valide.map(v=>v.lett)};
+}
+
+
+/* ═══════════ IMPATTO ACUSTICO — art. 13 PZA Napoli ═══════════ */
+function computeAcustica(){
+  const gg=num('acGiorni'), pre=num('acPregressi'), tot=gg+pre;
+  const tf=timeMin($('oraFine').value);
+  const oltre24 = pills.pGiornoDopo && tf!==null && tf>0;
+  const note=[];
+  let stato,titolo,corpo;
+
+  if(tot>0 && tot<=3){
+    stato='escluso';
+    titolo="Deroga acustica COMPRESA nella licenza — nessun provvedimento autonomo";
+    corpo="Manifestazione di "+tot+" giorn"+(tot===1?"o":"i")+" complessiv"+(tot===1?"o":"i")+" nell'arco del bimestre: ai sensi dell'art. 13 del PZA l'autorizzazione in deroga si intende compresa nella licenza per spettacoli e intrattenimenti pubblici. Il Servizio Tutela dell'Ambiente non rilascia alcun provvedimento autorizzativo in materia di acustica.";
+    if(tot===3) note.push("Soglia raggiunta: qualsiasi ulteriore giornata nello stesso bimestre farà venir meno l'assorbimento nella licenza e imporrà l'autorizzazione autonoma.");
+  } else if(tot>3){
+    stato='dovuto';
+    titolo="Autorizzazione in deroga AUTONOMA necessaria";
+    corpo="Con "+tot+" giorni complessivi nel bimestre si supera la soglia dell'art. 13: la deroga non è più assorbita nella licenza e occorre l'autonoma autorizzazione del Servizio Tutela dell'Ambiente, della Salute e del Paesaggio, da acquisire prima dell'evento.";
+    note.push("Il computo comprende anche giornate non consecutive: vanno verificati gli eventi già svolti nello stesso luogo o dallo stesso richiedente nel bimestre.");
+  } else {
+    stato='';
+    titolo="Indicare la durata della manifestazione";
+    corpo="Il regime acustico dipende dal numero di giorni complessivi nel bimestre.";
+  }
+
+  if(oltre24){
+    stato='conflitto';
+    note.unshift("La manifestazione è indicata come conclusa oltre le ore 24:00, ma l'art. 13 impone che l'evento termini entro tale ora. Il conflitto va risolto prima del parere: o si anticipa la conclusione, o si acquisisce un titolo che consenta il protrarsi delle emissioni. Attenzione: la finestra fino all'1:00 del regime SCIA art. 38-bis riguarda il titolo di polizia amministrativa e non deroga al limite acustico.");
+  }
+
+  if(tot>0){
+    note.push("Prescrivere la planimetria con il posizionamento delle sorgenti e delle attrezzature, e la valutazione previsionale dell'impatto ai possibili recettori: sono le carenze che l'Area Ambiente rileva con maggiore frequenza.");
+    note.push("Prescrivere la trasmissione, entro il giorno successivo alla prima serata, di relazione tecnica che confermi il rispetto dei valori dell'art. 13 o descriva le misure di mitigazione da adottare.");
+    note.push("Anche quando nessun provvedimento è dovuto, restano vincolanti i limiti di emissione dell'art. 13, comma 3, e l'obbligo di conclusione entro le ore 24:00.");
+  }
+
+  const box=$('acBox');
+  box.className='pl-box '+(stato==='conflitto'?'conflitto':stato==='dovuto'?'dovuto':stato==='escluso'?'escluso':'');
+  $('acTit').textContent = stato==='conflitto' ? "Conflitto sull'orario — da risolvere" : titolo;
+  $('acBody').textContent = corpo;
+  const L=$('acList'); L.innerHTML='';
+  note.forEach((n,i)=>{ const d=document.createElement('div');
+    d.className='pli'+(stato==='conflitto'&&i===0?' bad':'');
+    d.innerHTML='<span class="pic">'+(stato==='conflitto'&&i===0?'✕':'›')+'</span><span>'+n+'</span>';
+    L.appendChild(d); });
+
+  return {stato,tot,oltre24};
+}
+
+
+/* ═══════════ SEZIONI RICHIUDIBILI + BARRA PERSISTENTE ═══════════ */
+(function(){
+  const panels=[...document.querySelectorAll('.panel')];
+  const nav=document.getElementById('skNav');
+  panels.forEach((pn,i)=>{
+    const h=pn.querySelector('h2'); if(!h) return;
+    const body=document.createElement('div'); body.className='panel-body';
+    while(h.nextSibling) body.appendChild(h.nextSibling);
+    pn.appendChild(body);
+    h.classList.add('collapsible');
+    const ch=document.createElement('span'); ch.className='chev'; ch.textContent='▾';
+    h.appendChild(ch);
+    h.addEventListener('click',()=>pn.classList.toggle('closed'));
+    const lbl=(h.querySelector('.step')||{}).textContent||String(i+1);
+    pn.id='panel-'+lbl;
+    const b=document.createElement('button');
+    b.textContent=lbl; b.title=h.textContent.replace(lbl,'').replace('▾','').trim();
+    b.addEventListener('click',()=>{
+      pn.classList.remove('closed');
+      const y=pn.getBoundingClientRect().top+window.scrollY-barH()-10;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+    nav.appendChild(b);
+  });
+  function barH(){ return document.getElementById('sticky').offsetHeight; }
+  function pad(){ document.body.style.paddingTop=(barH()+14)+'px'; }
+  pad(); window.addEventListener('resize',pad);
+  document.getElementById('skJump').addEventListener('click',()=>{
+    const v=document.getElementById('verdict');
+    window.scrollTo({top:v.getBoundingClientRect().top+window.scrollY-barH()-10,behavior:'smooth'});
+  });
+  window.__barH=barH;
+})();
+
+function updateSticky(level,nBad,nOpen,nPresc){
+  const sk=document.getElementById('sticky');
+  sk.className='sticky '+(level==='bad'?'bad':level==='open'?'warn':'ok');
+  document.getElementById('skTxt').textContent =
+    level==='bad'  ? 'PARERE NEGATIVO' :
+    level==='open' ? 'ISTRUTTORIA DA COMPLETARE' :
+    nPresc>0       ? 'FAVOREVOLE CON PRESCRIZIONI' : 'PARERE FAVOREVOLE';
+  const parts=[];
+  if(nBad)   parts.push(nBad+' bloccant'+(nBad===1?'e':'i'));
+  if(nOpen)  parts.push(nOpen+' da esaminare');
+  if(!nOpen && nPresc) parts.push(nPresc+' prescrizion'+(nPresc===1?'e':'i'));
+  document.getElementById('skCnt').textContent = parts.length?'· '+parts.join(' · '):'';
+}
+
+/* ───────────── ricalcolo globale ───────────── */
+function recalc(){
+  /* — regime — */
+  const regime=computeRegime();
+
+  /* — Maurer — */
+  const cap=num('capienza'), prev=num('mPrevisti');
+  const chiuso=$('mLuogo').value==='chiuso';
+  let pCap=maurerPts(cap), pPrev=maurerPts(prev);
+  if(chiuso){pCap*=2;pPrev*=2;}
+  $('ssCap').textContent = cap?`→ ${pCap} punti${chiuso?' (×2 al chiuso)':''}`:'';
+  $('ssPrev').textContent = prev?`→ ${pPrev} punti${chiuso?' (×2 al chiuso)':''}`:'';
+  const fatt=parseFloat($('mTipo').value);
+  const vip=num('mVip');
+  const pVip = vip>0 ? Math.ceil(vip/5)*10 : 0;
+  $('ssVip').textContent = vip>0?`→ +${pVip} punti (10 ogni 5 personalità)`:'';
+  const pOp = pills.pOp?10:0;
+  const R = (pCap+pPrev)*fatt + pVip + pOp;
+  $('scoreVal').textContent = R.toFixed(1).replace('.',',');
+
+  const nSoc=lookup(T_SOC,R), nTra=lookup(T_TRA,R), nPied=lookup(T_PIED,R), nMed=lookup(T_MED,R);
+  const setRes=(id,n)=>{const el=$(id);el.querySelector('.rn').textContent=n;el.classList.toggle('need',n>0);};
+  setRes('r-soc',nSoc);setRes('r-tra',nTra);setRes('r-soccp',nPied);setRes('r-med',nMed);
+  $('maurerNote').textContent = R>0 ? `R = (${pCap}+${pPrev}) × ${String(fatt).replace('.',',')} + ${pVip+pOp} — piano da comunicare al SET 118` : 'Piano di soccorso da comunicare al SET 118';
+
+  /* — verdetto — */
+  const issues=[];
+  let hasBad=false, nPresc=0, nOpen=0;
+  const bump=l=>{ if(l==='bad') hasBad=true; };
+
+  const aff=num('affluenza');
+  if(cap>0 && aff>cap){ issues.push({t:'bad',m:`Affluenza prevista (${aff}) superiore alla capienza massima consentita (${cap}).`}); bump('bad'); }
+
+  CHK.forEach(c=>{
+    if(c.auto==='strutture' && !pills.pStrutture) return;
+    if(c.auto==='somm' && !pills.pSomm) return;
+    const s=chkState[c.id];
+    if(s==='no'){
+      if(c.ess && c.fase==='rel'){
+        issues.push({t:'bad',m:`Carenza attuale: ${c.name.toLowerCase()} — deve già risultare dagli atti depositati.`}); bump('bad');
+      } else if(c.fase==='post'){
+        issues.push({t:'warn',m:`Da prescrivere e acquisire prima dell'esercizio: ${c.name.toLowerCase()} — si forma dopo l'allestimento, la mancanza ora non è di per sé ostativa.`}); bump('warn');
+      } else if(c.fase==='terzi'){
+        issues.push({t:'warn',m:`Da acquisire da altro procedimento: ${c.name.toLowerCase()}.`}); bump('warn');
+      } else {
+        issues.push({t:'warn',m:`Da prescrivere: ${c.name.toLowerCase()}.`}); bump('warn');
+      }
+      nPresc++;
+    } else if(s==='none'){
+      issues.push({t:'warn',m:`Da esaminare: ${c.name.toLowerCase()}.`}); bump('warn'); nOpen++;
+    }
+  });
+
+  const ambP=num('ambPreviste');
+  if(R>0){
+    if(nSoc>0 && ambP<nSoc){ issues.push({t:'bad',m:`Dispositivo sanitario insufficiente: previste ${ambP} ambulanze da soccorso, l'algoritmo di Maurer ne richiede almeno ${nSoc} (R = ${R.toFixed(1).replace('.',',')}).`}); bump('bad'); }
+    else if(nSoc>0){ issues.push({t:'ok',m:`Dispositivo sanitario coerente: ${ambP} ambulanze da soccorso previste su ${nSoc} minime richieste.`}); }
+    else { issues.push({t:'info',m:`Punteggio Maurer ${R.toFixed(1).replace('.',',')}: nessuna ambulanza da soccorso obbligatoria (soglia 6,1). Valutare comunque comunicazione al 118.`}); }
+    if(nTra>0||nPied>0||nMed>0){ issues.push({t:'info',m:`Prescrivere inoltre: ${nTra} ambulanze da trasporto, ${nPied} soccorritori a piedi, ${nMed} unità medicalizzate/medici (minimi Allegato 2).`}); }
+  }
+
+  const acu=computeAcustica();
+  if(acu.oltre24){
+    issues.push({t:'bad',m:"Conclusione oltre le ore 24:00 in contrasto con l'art. 13 del Piano di Zonizzazione Acustica: la finestra fino all'1:00 del regime SCIA non deroga al limite acustico."}); bump('bad');
+  } else if(acu.stato==='dovuto'){
+    issues.push({t:'warn',m:`Superata la soglia dei 3 giorni nel bimestre (${acu.tot}): serve l'autonoma autorizzazione in deroga del Servizio Tutela dell'Ambiente, da acquisire prima dell'evento.`}); bump('warn');
+  }
+  else if(acu.stato==='escluso')
+    issues.push({t:'ok',m:"Deroga acustica compresa nella licenza (art. 13 PZA, entro 3 giorni nel bimestre): nessun provvedimento autonomo dovuto."});
+
+  const rib=computeRibaltamento();
+  if(rib.stato==='dovuto'){
+    issues.push({t:'warn',m:"Costi di Polizia Locale a carico dell'organizzatore: verificare che sia allegata la richiesta di destinazione del personale (art. 5, c. 4 Reg. com.); in mancanza va data comunicazione formale."}); bump('warn');
+  } else if(rib.stato==='conflitto'){
+    issues.push({t:'bad',m:"Esclusione dal ribaltamento costi invocata ma non applicabile alle condizioni indicate: da chiarire prima del parere."}); bump('bad');
+  }
+  else
+    issues.push({t:'ok',m:"Ribaltamento costi di Polizia Locale non dovuto"+(rib.lettere.length?" (art. 3, lett. "+rib.lettere.join(', ')+")":"")+"."});
+
+  if(art80State==='tbd'){
+    issues.push({t:'warn',m:"Da determinare se il luogo ospita strutture destinate allo stazionamento del pubblico: da questo dipendono l'agibilità ex art. 80 e il coinvolgimento della Commissione di Vigilanza."});
+    nOpen++;
+  } else if(art80State==='si'){
+    issues.push({t:'info',m:"Agibilità ex art. 80 dovuta: previste strutture per lo stazionamento del pubblico."});
+  } else {
+    issues.push({t:'info',m:"Agibilità ex art. 80 non dovuta: spazio all'aperto ex Titolo IX D.M. 19/8/1996, sola licenza ex art. 68."});
+  }
+  issues.push({t:'info',m: regime.key==='scia+141'
+    ? `Regime individuato: doppia opzione ammessa sotto le 200 persone — SCIA art. 38-bis oppure licenza ex art. 141 (vedi riquadro).`
+    : `Regime individuato: ${regime.title}.`});
+
+  const level = hasBad ? 'bad' : (nOpen>0 ? 'open' : 'ok');
+  const v=$('verdict'), ans=$('vAnswer'), sub=$('vSub');
+  v.className='verdict '+(level==='bad'?'is-bad':level==='open'?'is-warn':'is-ok');
+  if(level==='bad'){
+    ans.textContent='Orientamento: PARERE NEGATIVO';
+    sub.textContent='Sono presenti carenze bloccanti o contrasti normativi. Il parere favorevole non è allo stato sostenibile: richiedere integrazioni o esprimere diniego motivato.';
+  } else if(level==='open'){
+    ans.textContent='ISTRUTTORIA DA COMPLETARE';
+    sub.textContent='Nessuna carenza bloccante finora, ma '+nOpen+' voc'+(nOpen===1?'e resta ancora':'i restano ancora')+' da esaminare: l\u2019orientamento si definisce quando la verifica è conclusa.';
+  } else if(nPresc>0){
+    ans.textContent='PARERE FAVOREVOLE CON PRESCRIZIONI';
+    sub.textContent='Nessuna carenza bloccante. Il parere può essere favorevole, subordinato alle '+nPresc+' prescrizion'+(nPresc===1?'e':'i')+' elencate di seguito, da verificare prima dell\u2019esercizio.';
+  } else {
+    ans.textContent='Orientamento: PARERE FAVOREVOLE';
+    sub.textContent='Verifica conclusa senza carenze né prescrizioni: documentazione completa e dispositivo coerente con i minimi applicabili.';
+  }
+
+  updateSticky(level, issues.filter(i=>i.t==='bad').length, nOpen, nPresc);
+
+  const list=$('vList'); list.innerHTML='';
+  const icon={bad:'✕',warn:'!',ok:'✓',info:'›'};
+  issues.forEach(i=>{
+    const d=document.createElement('div'); d.className='vi '+i.t;
+    d.innerHTML=`<span class="ic">${icon[i.t]}</span><span>${i.m}</span>`;
+    list.appendChild(d);
+  });
+}
+recalc();
+</script>
+</body>
+</html>
